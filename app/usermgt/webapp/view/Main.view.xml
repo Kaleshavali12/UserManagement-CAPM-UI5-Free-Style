@@ -1,0 +1,187 @@
+<mvc:View controllerName="my.user.usermgt.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+     xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable">
+    <Page id="page" title="{i18n>title}">
+     <content>
+            <!-- <smartFilterBar:SmartFilterBar
+                id="smartFilterBar"
+                entitySet="UserManagement"
+                persistencyKey="SmartFilter_Explored"
+                basicSearchFieldName="email"
+                enableBasicSearch="true"
+            >
+                <smartFilterBar:controlConfiguration>
+                    <smartFilterBar:ControlConfiguration
+                        id="_IDGenControlConfiguration"
+                        key="email"
+                        visibleInAdvancedArea="true"
+                    />
+
+                    <smartFilterBar:ControlConfiguration
+                        id="_IDGenControlConfiguration1"
+                        key="firstName"
+                        visibleInAdvancedArea="true"
+                    />
+
+                    <smartFilterBar:ControlConfiguration
+                        id="_IDGenControlConfiguration2"
+                        key="lastName"
+                        visibleInAdvancedArea="true"
+                    />
+                </smartFilterBar:controlConfiguration>
+            </smartFilterBar:SmartFilterBar> -->
+<smartFilterBar:SmartFilterBar
+    id="smartFilterBar"
+    entitySet="UserManagement"
+    persistencyKey="SmartFilter_Explored"
+    basicSearchFieldName="email"
+    enableBasicSearch="true">
+
+    <smartFilterBar:controlConfiguration>
+
+        <smartFilterBar:ControlConfiguration
+            id="_IDGenControlConfiguration"
+            key="email"
+            label="Email"
+            visibleInAdvancedArea="true">
+
+            <smartFilterBar:customControl>
+                <Input
+                    id="emailFilter"
+                    showValueHelp="true"
+                    valueHelpRequest=".onEmailValueHelp"
+                    placeholder="Select Email" />
+            </smartFilterBar:customControl>
+
+        </smartFilterBar:ControlConfiguration>
+
+        <smartFilterBar:ControlConfiguration
+            id="_IDGenControlConfiguration1"
+            key="firstName"
+            label="First Name"
+            visibleInAdvancedArea="true">
+
+            <smartFilterBar:customControl>
+                <Input
+                    id="firstNameFilter"
+                    showValueHelp="true"
+                    valueHelpRequest=".onFirstNameValueHelp"
+                    placeholder="Select First Name" />
+            </smartFilterBar:customControl>
+
+        </smartFilterBar:ControlConfiguration>
+
+        <smartFilterBar:ControlConfiguration
+            id="_IDGenControlConfiguration2"
+            key="lastName"
+            label="Last Name"
+            visibleInAdvancedArea="true">
+
+            <smartFilterBar:customControl>
+                <Input
+                    id="lastNameFilter"
+                    showValueHelp="true"
+                    valueHelpRequest=".onLastNameValueHelp"
+                    placeholder="Select Last Name" />
+            </smartFilterBar:customControl>
+
+        </smartFilterBar:ControlConfiguration>
+
+    </smartFilterBar:controlConfiguration>
+</smartFilterBar:SmartFilterBar>
+
+            <smartTable:SmartTable
+                entitySet="UserManagement"
+                smartFilterId="smartFilterBar"
+                tableType="ResponsiveTable"
+                enableExport="true"
+                useVariantManagement="true"
+                useTablePersonalisation="true"
+                showRowCount="true"
+                persistencyKey="SmartTableAnalytical_Explored"
+                enableAutoBinding="true"
+                enableAutoColumnWidth="true"
+                class="sapUiResponsiveContentPadding"
+                header="User Management"
+                beforeRebindTable="onBeforeRebindTable"
+                initiallyVisibleFields="email,firstName,lastName"
+            >
+                <Table
+                    id="_IDGenTable1"
+                    sticky="ColumnHeaders,HeaderToolbar"
+                >
+                    <items>
+                        <ColumnListItem
+                            id="_IDGenColumnListItem"
+                            type="Navigation"
+                            press="onRowPress"
+                        >
+                            <cells />
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+              <smartTable:customToolbar>
+    <OverflowToolbar>
+
+        <Title text="User Management"/>
+
+        <ToolbarSpacer/>
+
+        <Button
+            text="Create"
+            press="onCreatePress"
+           
+            />
+
+    </OverflowToolbar>
+</smartTable:customToolbar>
+            </smartTable:SmartTable>
+        </content>
+        <!-- <content>
+
+            <Toolbar>
+                <Title text="User Management" />
+                <ToolbarSpacer />
+                <Button text="Create" press="onCreatePress" />
+            </Toolbar>
+
+            <Table
+                id="userTable"
+                items="{/UserManagement}"
+                sticky="ColumnHeaders">
+
+                <columns>
+                    <Column>
+                        <Text text="Email" />
+                    </Column>
+                    <Column>
+                        <Text text="First Name" />
+                    </Column>
+                    <Column>
+                        <Text text="Last Name" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem
+                        type="Navigation"
+                        press="onRowPress">
+
+                        <cells>
+                            <Text text="{email}" />
+                            <Text text="{firstName}" />
+                            <Text text="{lastName}" />
+                        </cells>
+
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+        </content> -->
+    </Page>
+</mvc:View>
+
+
